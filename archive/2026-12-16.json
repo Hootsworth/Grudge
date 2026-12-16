@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-21",
+  "date": "2026-12-16",
   "rounds": [
     [
       {
-        "t": "A Minnesota town elects a dog as its mayor",
+        "t": "Florida man hurls a live alligator through a Wendy’s drive-thru window",
         "real": true,
-        "s": "Cormorant, Minnesota elected Duke the dog in 2014."
+        "s": "Lake City, Florida, 2016. Widely reported."
       },
       {
         "t": "Australia sends soldiers with machine guns to fight emus, and loses",
@@ -13,9 +13,9 @@
         "s": "The Great Emu War, Western Australia, 1932."
       },
       {
-        "t": "Florida man hurls a live alligator through a Wendy’s drive-thru window",
+        "t": "A Minnesota town elects a dog as its mayor",
         "real": true,
-        "s": "Lake City, Florida, 2016. Widely reported."
+        "s": "Cormorant, Minnesota elected Duke the dog in 2014."
       },
       {
         "t": "Vermont town fines residents who fail to wave at snowplow drivers",
@@ -35,14 +35,14 @@
         "s": "The Great Canadian Maple Syrup Heist, 2011 to 2012."
       },
       {
-        "t": "Dutch railway offers free tickets to passengers who bring a sourdough starter",
-        "real": false,
-        "s": "Invented for this puzzle."
-      },
-      {
         "t": "A laughter epidemic closes schools across a region of Tanzania",
         "real": true,
         "s": "The 1962 Tanganyika laughter epidemic."
+      },
+      {
+        "t": "Dutch railway offers free tickets to passengers who bring a sourdough starter",
+        "real": false,
+        "s": "Invented for this puzzle."
       }
     ],
     [
@@ -50,6 +50,11 @@
         "t": "Hundreds of people dance for days in a French city and cannot stop",
         "real": true,
         "s": "The Dancing Plague of 1518, Strasbourg."
+      },
+      {
+        "t": "Ohio library begins lending out retired librarians as in-person search engines",
+        "real": false,
+        "s": "Invented for this puzzle."
       },
       {
         "t": "Alaska town keeps a cat as honorary mayor for two decades",
@@ -60,11 +65,6 @@
         "t": "A 130-tonne fatberg clogs a London sewer, and gets put in a museum",
         "real": true,
         "s": "Whitechapel, 2017. A chunk went to the Museum of London."
-      },
-      {
-        "t": "Ohio library begins lending out retired librarians as in-person search engines",
-        "real": false,
-        "s": "Invented for this puzzle."
       }
     ]
   ]
