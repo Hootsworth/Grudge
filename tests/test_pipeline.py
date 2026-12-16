@@ -129,6 +129,42 @@ class TestPipeline(unittest.TestCase):
         self.assertEqual(data["date"], fallback_date)
         assert_valid_puzzle(data)
 
+    def test_fallback_rotates_through_backlog_by_date(self):
+        # Seed two more backlog puzzles, distinguishable by headline
+        for index in (2, 3):
+            variant = json.loads(json.dumps(self.sample_backlog))
+            variant["rounds"][0][0]["t"] = f"Backlog variant number {index} headline"
+            variant_path = os.path.join(self.backlog_dir, f"puzzle_0{index}.json")
+            with open(variant_path, "w", encoding="utf-8") as f:
+                json.dump(variant, f)
+
+        headlines = []
+        for offset in range(3):
+            fallback_date = (datetime.date(2026, 11, 9) + datetime.timedelta(days=offset)).isoformat()
+            fallback_puzzle(
+                date_str=fallback_date,
+                backlog_dir=self.backlog_dir,
+                public_path=self.public_path,
+                root_path=self.root_path,
+                pending_path=self.pending_path,
+            )
+            with open(self.public_path, "r", encoding="utf-8") as f:
+                headlines.append(json.load(f)["rounds"][0][0]["t"])
+
+        # Three consecutive fallback days serve three different puzzles
+        self.assertEqual(len(set(headlines)), 3)
+
+        # A rerun on the same date picks the same puzzle again
+        fallback_puzzle(
+            date_str="2026-11-09",
+            backlog_dir=self.backlog_dir,
+            public_path=self.public_path,
+            root_path=self.root_path,
+            pending_path=self.pending_path,
+        )
+        with open(self.public_path, "r", encoding="utf-8") as f:
+            self.assertEqual(json.load(f)["rounds"][0][0]["t"], headlines[0])
+
     def test_prune_archive(self):
         now = datetime.datetime(2026, 11, 20, 12, 0, 0, tzinfo=datetime.timezone.utc)
         os.makedirs(self.archive_dir, exist_ok=True)

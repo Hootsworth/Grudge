@@ -226,8 +226,11 @@ def fallback_puzzle(
     if not backlog_files:
         raise FileNotFoundError(f"No backlog puzzle files found in '{backlog_dir}'.")
 
-    # Pick first available backlog file
-    selected_file = os.path.join(backlog_dir, backlog_files[0])
+    # Rotate through the backlog by date so consecutive fallback days
+    # serve different puzzles. Deterministic, so reruns on the same
+    # date pick the same puzzle.
+    rotation_index = datetime.date.fromisoformat(date_str).toordinal() % len(backlog_files)
+    selected_file = os.path.join(backlog_dir, backlog_files[rotation_index])
     with open(selected_file, "r", encoding="utf-8") as f:
         puzzle = json.load(f)
 
