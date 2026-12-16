@@ -170,7 +170,15 @@ def run_pipeline(
     with open(archive_file, "w", encoding="utf-8") as f:
         json.dump(puzzle, f, indent=2, ensure_ascii=False)
     logger.info("Saved archive copy to: %s", archive_file)
-    prune_archive(archive_dir=archive_dir, keep_days=14)
+    prune_archive(
+        archive_dir=archive_dir,
+        keep_days=14,
+        now=datetime.datetime.combine(
+            datetime.date.fromisoformat(date_str),
+            datetime.time.min,
+            tzinfo=datetime.timezone.utc,
+        ),
+    )
 
     # Update used.json history with the 9 real stories
     save_used_history(used_file, real_stories)
