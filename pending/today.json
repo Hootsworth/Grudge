@@ -3,68 +3,68 @@
   "rounds": [
     [
       {
-        "t": "A Minnesota town elects a dog as its mayor",
-        "real": true,
-        "s": "Cormorant, Minnesota elected Duke the dog in 2014."
-      },
-      {
-        "t": "Vermont town fines residents who fail to wave at snowplow drivers",
+        "t": "Bavarian village stages annual competition where men pull sleds using teeth",
         "real": false,
         "s": "Invented for this puzzle."
       },
       {
-        "t": "Florida man hurls a live alligator through a Wendy’s drive-thru window",
+        "t": "Japanese railway company issues official apology because train departed 20 seconds early",
         "real": true,
-        "s": "Lake City, Florida, 2016. Widely reported."
+        "s": "Tsukuba Express, Tokyo, 2017."
       },
       {
-        "t": "Australia sends soldiers with machine guns to fight emus, and loses",
+        "t": "Man builds fully functional rowboat out of fifty hollowed giant pumpkins",
         "real": true,
-        "s": "The Great Emu War, Western Australia, 1932."
+        "s": "Missouri River, 2022. Guinness World Records."
+      },
+      {
+        "t": "Zoo gorilla learns to walk strictly upright to avoid getting mud on his knuckles",
+        "real": true,
+        "s": "Port Lympne Reserve, England, 2011."
       }
     ],
     [
       {
-        "t": "Dutch railway offers free tickets to passengers who bring a sourdough starter",
+        "t": "Pigeon detained by police on suspicion of espionage released after eight months",
+        "real": true,
+        "s": "Mumbai, India, 2024. Times of India."
+      },
+      {
+        "t": "Finnish postal service replaces delivery vans with cross-country skiers for week",
         "real": false,
         "s": "Invented for this puzzle."
       },
       {
-        "t": "Thieves steal millions of dollars of maple syrup from a Quebec reserve",
+        "t": "Town installs heated underground pipes beneath sidewalk solely to keep stray cats warm",
         "real": true,
-        "s": "The Great Canadian Maple Syrup Heist, 2011 to 2012."
+        "s": "Hunchun, Jilin Province, China, 2020."
       },
       {
-        "t": "A laughter epidemic closes schools across a region of Tanzania",
+        "t": "Police called to disperse crowd of fifty rowdy peacocks blocking suburban driveway",
         "real": true,
-        "s": "The 1962 Tanganyika laughter epidemic."
-      },
-      {
-        "t": "A penguin is knighted by the Norwegian King’s Guard",
-        "real": true,
-        "s": "Sir Nils Olav, Edinburgh Zoo’s king penguin, holds rank of brigadier."
+        "s": "Surrey, British Columbia, 2018."
       }
     ],
     [
       {
-        "t": "A 130-tonne fatberg clogs a London sewer, and gets put in a museum",
+        "t": "Man attempts to rob convenience store while wearing hollowed-out watermelon on head",
         "real": true,
-        "s": "Whitechapel, 2017. A chunk went to the Museum of London."
+        "s": "Louisa County, Virginia, 2020."
       },
       {
-        "t": "Ohio library begins lending out retired librarians as in-person search engines",
+        "t": "Australian town holds memorial ceremony for traffic cone named Colin after ten years",
         "real": false,
         "s": "Invented for this puzzle."
       },
       {
-        "t": "Hundreds of people dance for days in a French city and cannot stop",
+        "t": "Scientists discover wild cockatoos teach each other how to systematically open garbage bins",
         "real": true,
-        "s": "The Dancing Plague of 1518, Strasbourg."
+        "s": "Sydney, Australia, 2021. Current Biology."
       },
       {
-        "t": "Alaska town keeps a cat as honorary mayor for two decades",
+        "t": "Man mistakes plastic decoy goose for rare bird and watches it through binoculars for hour",
         "real": true,
-        "s": "Stubbs of Talkeetna, Alaska."
+        "s": "Norfolk, England, 2019."
       }
     ]
   ]
