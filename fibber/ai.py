@@ -244,34 +244,106 @@ def _call_meta_openai_compat(
         if not model or model == "default":
             model = "llama-3.3-70b-versatile"
 
-    payload = {
-        "model": model,
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt}
-        ]
-    }
+    def _post(model_name: str) -> str:
+        payload = {
+            "model": model_name,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt}
+            ]
+        }
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Content-Type": "application/json",
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": API_USER_AGENT,
+                "Accept": "application/json",
+            },
+            method="POST"
+        )
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"]
+
+    # Reuse a model discovered on an earlier call in this process so a
+    # misconfigured AI_MODEL only costs one 404 per run, not one per call.
+    model = _RESOLVED_COMPAT_MODELS.get(url, model)
+    try:
+        return _post(model)
+    except urllib.error.HTTPError as e:
+        error_body = e.read().decode("utf-8")
+        if e.code == 404 and "model_not_found" in error_body:
+            discovered = _discover_compat_model(url, api_key)
+            if discovered and discovered != model:
+                logger.warning(
+                    "Model %r not found at %s; retrying with discovered model %r. "
+                    "Update the AI_MODEL secret to %r to silence this.",
+                    model, url, discovered, discovered,
+                )
+                _RESOLVED_COMPAT_MODELS[url] = discovered
+                try:
+                    return _post(discovered)
+                except urllib.error.HTTPError as retry_error:
+                    retry_body = retry_error.read().decode("utf-8")
+                    logger.error("Meta API Error (%d) at %s: %s", retry_error.code, url, retry_body)
+                    raise RuntimeError(
+                        f"Meta API ({url}) returned error {retry_error.code}: {retry_body}"
+                    ) from retry_error
+        logger.error("Meta API Error (%d) at %s: %s", e.code, url, error_body)
+        raise RuntimeError(f"Meta API ({url}) returned error {e.code}: {error_body}") from e
+
+
+_RESOLVED_COMPAT_MODELS: Dict[str, str] = {}
+
+
+def _discover_compat_model(chat_url: str, api_key: str) -> Optional[str]:
+    """Ask an OpenAI-compatible endpoint which models this key can use.
+
+    Returns the best chat model id (preferring large Llama instruct/chat
+    models), or None if discovery fails.
+    """
+    models_url = chat_url.rsplit("/chat/completions", 1)[0] + "/models"
     req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
+        models_url,
         headers={
-            "Content-Type": "application/json",
             "Authorization": f"Bearer {api_key}",
             "User-Agent": API_USER_AGENT,
             "Accept": "application/json",
         },
-        method="POST"
+        method="GET",
     )
     try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        with urllib.request.urlopen(req, timeout=30) as resp:
             data = json.loads(resp.read().decode("utf-8"))
-            return data["choices"][0]["message"]["content"]
-    except urllib.error.HTTPError as e:
-        error_body = e.read().decode("utf-8")
-        logger.error("Meta API Error (%d) at %s: %s", e.code, url, error_body)
-        raise RuntimeError(f"Meta API ({url}) returned error {e.code}: {error_body}") from e
+    except Exception as e:
+        logger.warning("Model discovery at %s failed: %s", models_url, e)
+        return None
+    ids = [
+        item.get("id", "")
+        for item in data.get("data", [])
+        if isinstance(item, dict) and item.get("id")
+    ]
+    skip = ("embed", "whisper", "tts", "audio", "image", "vision", "guard", "rerank", "moderation")
+    candidates = [i for i in ids if not any(k in i.lower() for k in skip)]
+    if not candidates:
+        return None
+
+    def score(model_id: str) -> tuple:
+        lowered = model_id.lower()
+        size = 0
+        for marker, value in (("405b", 405), ("70b", 70), ("34b", 34), ("17b", 17), ("13b", 13), ("8b", 8), ("7b", 7), ("3b", 3), ("1b", 1)):
+            if marker in lowered:
+                size = value
+                break
+        return ("llama" in lowered, "instruct" in lowered or "chat" in lowered, size)
+
+    candidates.sort(key=score, reverse=True)
+    logger.info("Discovered available models at %s: %s", models_url, candidates[:10])
+    return candidates[0]
 
 
 def _call_anthropic(

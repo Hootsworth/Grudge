@@ -6,6 +6,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from fibber.main import (
     approve_puzzle,
@@ -190,6 +191,41 @@ class TestPipeline(unittest.TestCase):
         self.assertIn("Round 3", preview)
         self.assertIn("[FAKE]", preview)
         self.assertIn("[REAL]", preview)
+
+
+
+    def test_filter_refuses_mock_outside_dry_run_without_key(self):
+        from fibber.filter import filter_and_rewrite_stories
+        env = {k: "" for k in (
+            "AI_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY", "OPENAI_API_KEY",
+            "ANTHROPIC_API_KEY", "META_API_KEY", "GROQ_API_KEY",
+        )}
+        with patch.dict(os.environ, env, clear=False):
+            with self.assertRaises(RuntimeError):
+                filter_and_rewrite_stories([], dry_run=False)
+
+    def test_filter_ai_failure_raises_instead_of_mock(self):
+        from fibber import filter as filter_module
+        with patch.object(
+            filter_module, "call_anthropic_filter",
+            side_effect=RuntimeError("model_not_found"),
+        ):
+            with self.assertRaises(RuntimeError):
+                filter_module.filter_and_rewrite_stories(
+                    [], dry_run=False, api_key="test-key"
+                )
+
+    def test_fake_generation_failure_raises_instead_of_fixture(self):
+        from fibber import generate as generate_module
+        real = [{"t": f"Real story {i}", "real": True, "s": "Somewhere."} for i in range(3)]
+        with patch.object(
+            generate_module, "call_anthropic_generate_fake",
+            side_effect=RuntimeError("model_not_found"),
+        ):
+            with self.assertRaises(RuntimeError):
+                generate_module.generate_fake_for_round(
+                    real, round_number=1, dry_run=False, api_key="test-key"
+                )
 
 
 if __name__ == "__main__":

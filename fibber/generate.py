@@ -99,7 +99,11 @@ def generate_fake_for_round(
         or os.getenv("META_API_KEY")
         or os.getenv("GROQ_API_KEY")
     )
-    if dry_run or not has_key:
+    if not dry_run and not has_key:
+        raise RuntimeError(
+            "No AI API key set; refusing to publish a fixture fake outside dry-run."
+        )
+    if dry_run:
         # Pick from fixture fakes
         avail = [f for f in FIXTURE_FAKES if not exclude or f not in exclude]
         if not avail:
@@ -117,12 +121,9 @@ def generate_fake_for_round(
             model=model,
         )
     except Exception as e:
-        logger.warning("AI fake generation failed (%s). Falling back to fixture fake.", e)
-        avail = [f for f in FIXTURE_FAKES if not exclude or f not in exclude]
-        if not avail:
-            avail = FIXTURE_FAKES
-        idx = (round_number - 1) % len(avail)
-        headline = avail[idx]
+        # Fail loudly rather than silently repeating a fixture fake;
+        # the backlog fallback will serve a fresh puzzle instead.
+        raise RuntimeError(f"AI fake generation failed: {e}") from e
 
     return {"t": headline, "real": False, "s": FAKE_SOURCE_TEXT}
 

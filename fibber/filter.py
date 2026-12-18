@@ -168,12 +168,14 @@ def filter_and_rewrite_stories(
         or os.getenv("META_API_KEY")
         or os.getenv("GROQ_API_KEY")
     )
-    if dry_run or not has_key:
-        logger.info("Using mock/fixture filtered stories (dry-run or no AI API key set).")
+    if dry_run:
+        logger.info("Using mock/fixture filtered stories (dry-run).")
         return get_mock_filtered_stories()
-
-    try:
-        return call_anthropic_filter(candidates, api_key=api_key, model=model)
-    except Exception as e:
-        logger.warning("Filter call failed (%s). Falling back to fixture stories.", e)
-        return get_mock_filtered_stories()
+    if not has_key:
+        raise RuntimeError(
+            "No AI API key set; refusing to publish mock/fixture stories outside dry-run."
+        )
+    # No silent fixture fallback: if the AI filter fails, generation must
+    # fail loudly so the rotating backlog fallback serves a fresh puzzle
+    # instead of repeating the mock set.
+    return call_anthropic_filter(candidates, api_key=api_key, model=model)
