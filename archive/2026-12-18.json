@@ -3,9 +3,9 @@
   "rounds": [
     [
       {
-        "t": "A Minnesota town elects a dog as its mayor",
+        "t": "Australia sends soldiers with machine guns to fight emus, and loses",
         "real": true,
-        "s": "Cormorant, Minnesota elected Duke the dog in 2014."
+        "s": "The Great Emu War, Western Australia, 1932."
       },
       {
         "t": "Florida man hurls a live alligator through a Wendy’s drive-thru window",
@@ -13,9 +13,9 @@
         "s": "Lake City, Florida, 2016. Widely reported."
       },
       {
-        "t": "Australia sends soldiers with machine guns to fight emus, and loses",
+        "t": "A Minnesota town elects a dog as its mayor",
         "real": true,
-        "s": "The Great Emu War, Western Australia, 1932."
+        "s": "Cormorant, Minnesota elected Duke the dog in 2014."
       },
       {
         "t": "Vermont town fines residents who fail to wave at snowplow drivers",
@@ -30,14 +30,14 @@
         "s": "The 1962 Tanganyika laughter epidemic."
       },
       {
-        "t": "Dutch railway offers free tickets to passengers who bring a sourdough starter",
-        "real": false,
-        "s": "Invented for this puzzle."
-      },
-      {
         "t": "A penguin is knighted by the Norwegian King’s Guard",
         "real": true,
         "s": "Sir Nils Olav, Edinburgh Zoo’s king penguin, holds rank of brigadier."
+      },
+      {
+        "t": "Dutch railway offers free tickets to passengers who bring a sourdough starter",
+        "real": false,
+        "s": "Invented for this puzzle."
       },
       {
         "t": "Thieves steal millions of dollars of maple syrup from a Quebec reserve",
@@ -47,14 +47,14 @@
     ],
     [
       {
-        "t": "A 130-tonne fatberg clogs a London sewer, and gets put in a museum",
-        "real": true,
-        "s": "Whitechapel, 2017. A chunk went to the Museum of London."
-      },
-      {
         "t": "Ohio library begins lending out retired librarians as in-person search engines",
         "real": false,
         "s": "Invented for this puzzle."
+      },
+      {
+        "t": "A 130-tonne fatberg clogs a London sewer, and gets put in a museum",
+        "real": true,
+        "s": "Whitechapel, 2017. A chunk went to the Museum of London."
       },
       {
         "t": "Hundreds of people dance for days in a French city and cannot stop",
