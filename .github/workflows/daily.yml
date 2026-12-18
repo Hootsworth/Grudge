@@ -80,11 +80,13 @@ jobs:
           SEARCH_PROVIDER: ${{ secrets.SEARCH_PROVIDER }}
         run: |
           DRY_RUN_FLAG=""
-          HAS_KEY="${{ secrets.AI_API_KEY || secrets.GEMINI_API_KEY || secrets.GOOGLE_API_KEY || secrets.OPENAI_API_KEY || secrets.ANTHROPIC_API_KEY || secrets.META_API_KEY || secrets.GROQ_API_KEY }}"
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ] || [ -z "$HAS_KEY" ]; then
-            echo "Running in dry-run mode (no AI key found or dry_run=true)..."
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            echo "Running in dry-run mode (dry_run=true)..."
             DRY_RUN_FLAG="--dry-run"
           fi
+          # No silent dry-run when the AI key is missing: generation must
+          # fail loudly so the fallback job serves a fresh backlog puzzle
+          # instead of the mock/fixture set being published as real.
           python -m fibber.main $DRY_RUN_FLAG
 
       - name: Generate Issue Preview Markdown
