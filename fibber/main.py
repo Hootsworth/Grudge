@@ -52,6 +52,37 @@ def prune_archive(archive_dir: str, keep_days: int = 14, now: Optional[datetime.
             continue
 
 
+def load_recent_archive_headlines(
+    archive_dir: str, exclude_date: Optional[str] = None
+) -> List[Dict[str, Any]]:
+    """Return real headlines from archived puzzles as used-history entries.
+
+    Feeds the post-filter guard in fibber/filter.py so a rewritten
+    headline repeating a recent day's puzzle is rejected even if it
+    never landed in used.json. Today's own archive file is excluded so
+    a same-day regeneration is not blocked by its earlier attempt.
+    """
+    headlines: List[Dict[str, Any]] = []
+    if not os.path.isdir(archive_dir):
+        return headlines
+    for filename in sorted(os.listdir(archive_dir)):
+        if not filename.endswith(".json"):
+            continue
+        if exclude_date and filename == f"{exclude_date}.json":
+            continue
+        try:
+            with open(os.path.join(archive_dir, filename), "r", encoding="utf-8") as f:
+                puzzle = json.load(f)
+        except Exception as e:
+            logger.warning("Could not read archive file %s: %s", filename, e)
+            continue
+        for round_items in puzzle.get("rounds", []):
+            for item in round_items:
+                if item.get("real", True) and item.get("t"):
+                    headlines.append({"t": item["t"]})
+    return headlines
+
+
 def format_puzzle_preview_markdown(puzzle: Dict[str, Any]) -> str:
     """Generate a clean, readable GitHub issue preview markdown for human review."""
     date_str = puzzle.get("date", "Unknown Date")
@@ -115,12 +146,19 @@ def run_pipeline(
     candidates = collect_all_candidates(dry_run=dry_run, used_history_file=used_file)
     logger.info("Collected %d candidate stories.", len(candidates))
 
-    # Step 2 & 3: Filter and rewrite 9 real stories
+    # Step 2 & 3: Filter and rewrite 9 real stories. The post-filter
+    # guard checks final headlines against used.json plus recent
+    # archive headlines, so repeats of earlier days fail generation
+    # over to the backlog fallback instead of reaching review.
+    used_history = load_used_history(used_file) + load_recent_archive_headlines(
+        archive_dir, exclude_date=date_str
+    )
     real_stories = filter_and_rewrite_stories(
         candidates,
         dry_run=dry_run,
         api_key=anthropic_api_key,
         model=ai_model,
+        used_history=used_history,
     )
     logger.info("Selected and rewritten %d real stories.", len(real_stories))
 

@@ -215,6 +215,99 @@ class TestPipeline(unittest.TestCase):
                     [], dry_run=False, api_key="test-key"
                 )
 
+    def _candidate(self, title):
+        from fibber.collect import CandidateStory
+        return CandidateStory(
+            title=title,
+            url="https://example.com/story",
+            source="Test Feed",
+            published_at="2026-12-20",
+            summary="",
+        )
+
+    def test_post_filter_guard_rejects_off_candidate_story(self):
+        from fibber.filter import assert_stories_grounded
+        candidates = [
+            self._candidate("Town council debates naming new bridge after local goose"),
+            self._candidate("Baker wins award for croissant shaped like a tractor"),
+        ]
+        # A famous story recalled from memory, never collected as a candidate
+        stories = [{
+            "t": "Ducks in Osaka use a pedestrian crossing to reach a pond",
+            "real": True,
+            "s": "Osaka, Japan. Widely reported.",
+            "original_title": "Osaka ducks use crosswalk to reach pond",
+        }]
+        with self.assertRaises(RuntimeError):
+            assert_stories_grounded(stories, candidates, used_history=[])
+
+    def test_post_filter_guard_rejects_missing_original_title(self):
+        from fibber.filter import assert_stories_grounded
+        candidates = [self._candidate("Baker wins award for croissant shaped like a tractor")]
+        stories = [{
+            "t": "Baker wins award for tractor-shaped croissant",
+            "real": True,
+            "s": "Somewhere, 2026.",
+        }]
+        with self.assertRaises(RuntimeError):
+            assert_stories_grounded(stories, candidates, used_history=[])
+
+    def test_post_filter_guard_rejects_repeat_of_used_headline(self):
+        from fibber.filter import assert_stories_grounded
+        candidates = [
+            self._candidate("Man paddles down river in boat made from giant pumpkins"),
+        ]
+        stories = [{
+            "t": "Man builds fully functional rowboat out of fifty hollowed giant pumpkins",
+            "real": True,
+            "s": "Missouri River, 2022.",
+            "original_title": "Man paddles down river in boat made from giant pumpkins",
+        }]
+        used_history = [{
+            "t": "Man builds fully functional rowboat out of fifty hollowed giant pumpkins",
+        }]
+        with self.assertRaises(RuntimeError):
+            assert_stories_grounded(stories, candidates, used_history=used_history)
+
+    def test_post_filter_guard_accepts_grounded_fresh_story(self):
+        from fibber.filter import assert_stories_grounded
+        candidates = [
+            self._candidate("Town council debates naming new bridge after local goose"),
+        ]
+        stories = [{
+            "t": "Town council debates naming its new bridge after a local goose",
+            "real": True,
+            "s": "Somewhere, 2026.",
+            "original_title": "Town council debates naming new bridge after local goose",
+        }]
+        used_history = [{"t": "A penguin is knighted by the Norwegian King's Guard"}]
+        # Must not raise
+        assert_stories_grounded(stories, candidates, used_history=used_history)
+
+    def test_filter_ai_output_off_candidate_raises(self):
+        # End-to-end through call_anthropic_filter: model returns 9
+        # stories whose original_titles match no candidate.
+        from fibber import filter as filter_module
+        candidates = [
+            self._candidate(f"Candidate story number {i} about a village fete")
+            for i in range(12)
+        ]
+        model_output = json.dumps([
+            {
+                "original_title": f"Famous recalled story {i} that was never collected",
+                "t": f"Recalled headline number {i} from model memory",
+                "s": "Somewhere, 2020. Widely reported.",
+            }
+            for i in range(9)
+        ])
+        with patch.object(
+            filter_module, "generate_completion", return_value=model_output
+        ):
+            with self.assertRaises(RuntimeError):
+                filter_module.call_anthropic_filter(
+                    candidates, api_key="test-key", used_history=[]
+                )
+
     def test_fake_generation_failure_raises_instead_of_fixture(self):
         from fibber import generate as generate_module
         real = [{"t": f"Real story {i}", "real": True, "s": "Somewhere."} for i in range(3)]
