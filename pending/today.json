@@ -1,70 +1,70 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "rounds": [
     [
       {
-        "t": "Bavarian village stages annual competition where men pull sleds using teeth",
+        "t": "Japanese town builds dedicated crosswalk for wandering ducks with miniature traffic lights",
+        "real": true,
+        "s": "Osaka, Japan, 2018."
+      },
+      {
+        "t": "Swedish library trains badgers to sort returns by scent",
         "real": false,
         "s": "Invented for this puzzle."
       },
       {
-        "t": "Japanese railway company issues official apology because train departed 20 seconds early",
+        "t": "Man survives fifty hours adrift in ocean on broken refrigerator door",
         "real": true,
-        "s": "Tsukuba Express, Tokyo, 2017."
+        "s": "Gulf of Mexico, 2021."
       },
       {
-        "t": "Man builds fully functional rowboat out of fifty hollowed giant pumpkins",
+        "t": "Zoo monkey steals visitor phone and orders grocery delivery through app",
         "real": true,
-        "s": "Missouri River, 2022. Guinness World Records."
-      },
-      {
-        "t": "Zoo gorilla learns to walk strictly upright to avoid getting mud on his knuckles",
-        "real": true,
-        "s": "Port Lympne Reserve, England, 2011."
+        "s": "Yancheng Safari Park, China, 2021."
       }
     ],
     [
       {
-        "t": "Pigeon detained by police on suspicion of espionage released after eight months",
+        "t": "Bank robber hands teller note written on his own birth certificate",
         "real": true,
-        "s": "Mumbai, India, 2024. Times of India."
+        "s": "Pittsburgh, Pennsylvania, 2019."
       },
       {
-        "t": "Finnish postal service replaces delivery vans with cross-country skiers for week",
+        "t": "Italian village bans off-key roosters after noise complaints from tourists",
         "real": false,
         "s": "Invented for this puzzle."
       },
       {
-        "t": "Town installs heated underground pipes beneath sidewalk solely to keep stray cats warm",
+        "t": "Canadian police rescue man stuck inside arcade claw machine trying to reach plush toy",
         "real": true,
-        "s": "Hunchun, Jilin Province, China, 2020."
+        "s": "Edmonton, Alberta, 2019."
       },
       {
-        "t": "Police called to disperse crowd of fifty rowdy peacocks blocking suburban driveway",
+        "t": "Escaped cow lives peacefully with herd of wild bison in Polish primeval forest for months",
         "real": true,
-        "s": "Surrey, British Columbia, 2018."
+        "s": "Bialowieza, Poland, 2018."
       }
     ],
     [
       {
-        "t": "Man attempts to rob convenience store while wearing hollowed-out watermelon on head",
-        "real": true,
-        "s": "Louisa County, Virginia, 2020."
-      },
-      {
-        "t": "Australian town holds memorial ceremony for traffic cone named Colin after ten years",
+        "t": "Man legally changes surname to match password generator to protest security rules",
         "real": false,
         "s": "Invented for this puzzle."
       },
       {
-        "t": "Scientists discover wild cockatoos teach each other how to systematically open garbage bins",
+        "t": "Customs officers seize twenty live pigeons taped inside passenger trousers",
         "real": true,
-        "s": "Sydney, Australia, 2021. Current Biology."
+        "s": "Melbourne Airport, 2009."
       },
       {
-        "t": "Man mistakes plastic decoy goose for rare bird and watches it through binoculars for hour",
+        "t": "City hall calls emergency session after rogue pigeon nests inside ceiling fan",
         "real": true,
-        "s": "Norfolk, England, 2019."
+        "s": "Rathaus, Germany, 2017."
+      },
+      {
+        "t": "Pet tortoise missing for thirty years discovered living safely in neighbor backyard",
+        "real": true,
+        "s": "Rio de Janeiro, Brazil, 2013."
       }
     ]
   ]
